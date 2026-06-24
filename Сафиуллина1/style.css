@@ -126,3 +126,192 @@ body {
 .logo-text.small {
     font-size: 18px;
 }
+
+/* ===== ПРИВЕТСТВИЕ ===== */
+.welcome-section {
+    margin-bottom: 24px;
+}
+
+.welcome-section.compact {
+    margin-bottom: 16px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d47a1;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.welcome-section .subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.auth-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.3s ease;
+}
+
+.auth-card:hover {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== ПОЛЯ ВВОДА ===== */
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid #e8edf5;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    background: #fafcff;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.08);
+    background: white;
+}
+
+.select-modern {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23334155' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px !important;
+    cursor: pointer;
+}
+
+.input-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+    display: block;
+    font-weight: 500;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: #f1f4f9;
+    color: #1a2332;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0d47a1);
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 123, 255, 0.30);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(0, 123, 255, 0.35);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-lg {
+    padding: 16px 28px;
+    font-size: 16px;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: auto;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #64748b;
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.btn-ghost:hover {
+    background: #f1f4f9;
+    color: #1a2332;
+}
+
+/* ===== РАЗДЕЛИТЕЛИ ===== */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8edf5;
+}
+
+.auth-divider span {
+    padding: 0 16px;
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+.nav-links a strong {
+    color: #007bff;
+    font-weight: 600;
+}
+
