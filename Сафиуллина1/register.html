@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Учусь.РФ — регистрация</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-decoration">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <div class="auth-content">
+    <div class="logo-header">
+      <div class="logo-icon">
+        <img src="assets/students_corner.png" alt="Учусь.РФ" style="width: 32px; height: 32px; object-fit: contain;">
+      </div>
+      <span class="logo-text">Учусь.РФ</span>
+    </div>
+
+    <div class="welcome-section">
+      <h1>Создайте аккаунт</h1>
+      <p class="subtitle">Начните своё обучение прямо сейчас</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="input-group">
+        <label>Логин</label>
+        <input type="text" id="reg-login" placeholder="Латинские буквы и цифры, мин. 6 символов" value="user1">
+        <span id="reg-login-error" class="input-error"></span>
+      </div>
+      <div class="input-group">
+        <label>Пароль</label>
+        <input type="password" id="reg-password" placeholder="Минимум 8 символов" value="pass1234">
+        <span id="reg-pass-error" class="input-error"></span>
+      </div>
+      <div class="input-group">
+        <label>ФИО</label>
+        <input type="text" id="reg-fio" placeholder="Иванов Иван" value="Иванов Иван">
+      </div>
+      <div class="input-group">
+        <label>Телефон</label>
+        <input type="text" id="reg-phone" placeholder="+7 999 123-45-67" value="+7 999 123-45-67">
+      </div>
+      <div class="input-group">
+        <label>E-mail</label>
+        <input type="email" id="reg-email" placeholder="user@example.com" value="user@example.com">
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="registerBtn">Зарегистрироваться</button>
+
+      <div class="auth-divider">
+        <span>или</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html" class="link-register">
+          Уже есть аккаунт? <strong>Войти</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('registerBtn').addEventListener('click', function() {
+    var login = document.getElementById('reg-login').value.trim();
+    var pass = document.getElementById('reg-password').value.trim();
+    var fio = document.getElementById('reg-fio').value.trim();
+    var phone = document.getElementById('reg-phone').value.trim();
+    var email = document.getElementById('reg-email').value.trim();
+
+    var valid = true;
+    document.getElementById('reg-login-error').textContent = '';
+    document.getElementById('reg-pass-error').textContent = '';
+
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+
+    if (!/^[A-Za-z0-9]{6,}$/.test(login)) {
+      document.getElementById('reg-login-error').textContent = 'Логин: латиница и цифры, не менее 6 символов';
+      valid = false;
+    } else if (users.some(function(u) { return u.login === login; })) {
+      document.getElementById('reg-login-error').textContent = 'Этот логин уже занят';
+      valid = false;
+    }
+    if (pass.length < 8) {
+      document.getElementById('reg-pass-error').textContent = 'Пароль должен быть не менее 8 символов';
+      valid = false;
+    }
+    if (!valid) return;
+
+    users.push({ login: login, password: pass, fio: fio, phone: phone, email: email });
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Регистрация успешна! Теперь войдите.');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

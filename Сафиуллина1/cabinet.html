@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Учусь.РФ — личный кабинет</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-decoration">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+  </div>
+
+  <div class="cabinet-content">
+    <div class="cabinet-header">
+      <div class="user-greeting">
+        <div class="user-avatar">
+          <img src="assets/students_corner.png" alt="Учусь.РФ" style="width: 30px; height: 30px; object-fit: contain;">
+        </div>
+        <div>
+          <h2 class="greeting">Личный кабинет</h2>
+          <p class="text-muted" id="cabinet-user">Иванов Иван</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">Выход</button>
+    </div>
+
+    <!-- СЛАЙДЕР -->
+    <div class="slider-wrapper">
+      <div class="slider-container">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slider-slide" style="background-image: url('assets/88-gHQq11R0.jpg'); background-size: cover; background-position: center;">
+            <div class="slide-overlay">
+              <span class="slide-title">Повышение квалификации</span>
+              <span class="slide-subtitle">Получите новые знания</span>
+            </div>
+          </div>
+          <div class="slider-slide" style="background-image: url('assets/hero.png'); background-size: cover; background-position: center;">
+            <div class="slide-overlay">
+              <span class="slide-title">Профессиональная переподготовка</span>
+              <span class="slide-subtitle">Смените профессию</span>
+            </div>
+          </div>
+          <div class="slider-slide" style="background-image: url('assets/2.png'); background-size: cover; background-position: center;">
+            <div class="slide-overlay">
+              <span class="slide-title">Охрана труда</span>
+              <span class="slide-subtitle">Безопасность на производстве</span>
+            </div>
+          </div>
+          <div class="slider-slide" style="background-image: url('assets/283cb9bf-c05f-5f17-8a87-755848f90072.jpg'); background-size: cover; background-position: center;">
+            <div class="slide-overlay">
+              <span class="slide-title">Обучение по охране труда</span>
+              <span class="slide-subtitle">Полный курс безопасности</span>
+            </div>
+          </div>
+        </div>
+        <button class="slider-btn prev" id="sliderPrev">‹</button>
+        <button class="slider-btn next" id="sliderNext">›</button>
+      </div>
+      <div class="dots" id="sliderDots"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" id="newRequestBtn">+ Новая заявка</button>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <h3>Мои заявки</h3>
+        <span class="section-badge" id="requestCount">0</span>
+      </div>
+      <div id="requests-list"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <h3>Оставить отзыв</h3>
+      </div>
+      <div class="review-area">
+        <textarea id="reviewText" placeholder="Поделитесь впечатлениями о курсе..." rows="3"></textarea>
+        <button class="btn btn-primary btn-sm" id="submitReviewBtn">Отправить</button>
+        <div id="reviewMessage" class="text-muted"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  if (!currentUser) window.location.href = 'index.html';
+
+  var requests = JSON.parse(localStorage.getItem('requests') || '[]');
+
+  function getRequestsForUser(login) {
+    return requests.filter(function(r) { return r.userLogin === login; });
+  }
+
+  function renderRequests() {
+    var container = document.getElementById('requests-list');
+    var userReqs = getRequestsForUser(currentUser.login);
+    var count = document.getElementById('requestCount');
+    count.textContent = userReqs.length;
+
+    if (userReqs.length === 0) {
+      container.innerHTML = 
+        '<div class="empty-state">' +
+          '<p>У вас пока нет заявок</p>' +
+          '<span class="text-muted">Создайте новую заявку, чтобы начать обучение</span>' +
+        '</div>';
+      return;
+    }
+    var html = '';
+    userReqs.forEach(function(r) {
+      var badgeClass = r.status === 'Новая' ? 'badge-new' : (r.status === 'Идет обучение' ? 'badge-progress' : 'badge-done');
+      html += 
+        '<div class="request-item">' +
+          '<div class="request-info">' +
+            '<div class="request-title">' + r.course + '</div>' +
+            '<div class="request-meta">' +
+              '<span>' + r.date + '</span>' +
+              '<span>' + r.payment + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="request-status">' +
+            '<span class="status-badge ' + badgeClass + '">' + r.status + '</span>' +
+          '</div>' +
+        '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  var slideIndex = 0;
+  var slides = document.querySelectorAll('.slider-slide');
+  var totalSlides = slides.length;
+  
+  function updateSlider() {
+    var track = document.getElementById('sliderTrack');
+    if (track) {
+      track.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
+    }
+    var dots = document.querySelectorAll('.dot');
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === slideIndex);
+    });
+  }
+  
+  function initSlider() {
+    var dotsContainer = document.getElementById('sliderDots');
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = '';
+    for (var i = 0; i < totalSlides; i++) {
+      var dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsContainer.appendChild(dot);
+    }
+    
+    var prevBtn = document.getElementById('sliderPrev');
+    var nextBtn = document.getElementById('sliderNext');
+    
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+        updateSlider();
+      });
+    }
+    
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        slideIndex = (slideIndex + 1) % totalSlides;
+        updateSlider();
+      });
+    }
+    
+    setInterval(function() {
+      slideIndex = (slideIndex + 1) % totalSlides;
+      updateSlider();
+    }, 3000);
+    
+    updateSlider();
+  }
+
+  document.getElementById('cabinet-user').textContent = currentUser.fio || currentUser.login;
+  renderRequests();
+  initSlider();
+
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+  });
+
+  document.getElementById('newRequestBtn').addEventListener('click', function() {
+    window.location.href = 'request.html';
+  });
+
+  document.getElementById('submitReviewBtn').addEventListener('click', function() {
+    var text = document.getElementById('reviewText').value.trim();
+    var userReqs = getRequestsForUser(currentUser.login);
+    var completed = userReqs.filter(function(r) { return r.status === 'Обучение завершено'; });
+    if (completed.length === 0) {
+      document.getElementById('reviewMessage').textContent = 'Отзыв можно оставить только после завершения обучения.';
+      return;
+    }
+    if (!text) { 
+      document.getElementById('reviewMessage').textContent = 'Напишите текст отзыва.';
+      return; 
+    }
+    completed[0].review = text;
+    localStorage.setItem('requests', JSON.stringify(requests));
+    document.getElementById('reviewMessage').textContent = 'Спасибо за отзыв!';
+    document.getElementById('reviewText').value = '';
+    renderRequests();
+  });
+</script>
+</body>
+</html>

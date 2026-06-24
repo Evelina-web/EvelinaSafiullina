@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Учусь.РФ — новая заявка</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-decoration">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+  </div>
+
+  <div class="auth-content">
+    <div class="page-header">
+      <div class="logo-header small">
+        <div class="logo-icon small">
+          <img src="assets/students_corner.png" alt="Учусь.РФ" style="width: 24px; height: 24px; object-fit: contain;">
+        </div>
+        <span class="logo-text small">Учусь.РФ</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="backBtn">← Назад</button>
+    </div>
+
+    <div class="welcome-section compact">
+      <h1>Новая заявка</h1>
+      <p class="subtitle">Заполните форму для записи на курс</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="input-group">
+        <label>Курс</label>
+        <select id="courseSelect" class="select-modern">
+          <option value="Повышение квалификации">Повышение квалификации</option>
+          <option value="Профессиональная переподготовка">Профессиональная переподготовка</option>
+          <option value="Охрана труда">Охрана труда</option>
+          <option value="Обучение по охране труда">Обучение по охране труда</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Дата начала</label>
+        <input type="date" id="datePicker">
+      </div>
+      <div class="input-group">
+        <label>Способ оплаты</label>
+        <select id="paymentSelect" class="select-modern">
+          <option value="Предоплата по QR-коду">Предоплата по QR-коду</option>
+          <option value="Оплата картой МИР">Оплата картой МИР</option>
+          <option value="Постоплата в офисе организации">Постоплата в офисе организации</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="submitRequestBtn">Отправить заявку</button>
+      <div id="requestMessage" class="text-muted" style="text-align:center; margin-top: 12px;"></div>
+    </div>
+  </div>
+</div>
+<script>
+  var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  if (!currentUser) window.location.href = 'index.html';
+
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('datePicker').setAttribute('min', today);
+  document.getElementById('datePicker').value = today;
+
+  document.getElementById('backBtn').addEventListener('click', function() {
+    window.location.href = 'cabinet.html';
+  });
+
+  document.getElementById('submitRequestBtn').addEventListener('click', function() {
+    var course = document.getElementById('courseSelect').value;
+    var date = document.getElementById('datePicker').value;
+    var payment = document.getElementById('paymentSelect').value;
+    var msg = document.getElementById('requestMessage');
+
+    if (!date) {
+      msg.textContent = 'Пожалуйста, выберите дату начала обучения.';
+      msg.style.color = '#dc2626';
+      return;
+    }
+
+    var parts = date.split('-');
+    var formattedDate = parts[2] + '.' + parts[1] + '.' + parts[0];
+
+    var requests = JSON.parse(localStorage.getItem('requests') || '[]');
+    var nextId = requests.length > 0 ? Math.max.apply(null, requests.map(function(r) { return r.id; })) + 1 : 1;
+
+    var newRequest = {
+      id: nextId,
+      userLogin: currentUser.login,
+      course: course,
+      date: formattedDate,
+      payment: payment,
+      status: 'Новая',
+      review: ''
+    };
+
+    requests.push(newRequest);
+    localStorage.setItem('requests', JSON.stringify(requests));
+
+    msg.textContent = 'Заявка успешно отправлена!';
+    msg.style.color = '#22c55e';
+    
+    setTimeout(function() {
+      window.location.href = 'cabinet.html';
+    }, 1500);
+  });
+</script>
+</body>
+</html>

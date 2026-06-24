@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Учусь.РФ — панель администратора</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-decoration">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-header">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="logo-icon small">
+          <img src="assets/students_corner.png" alt="Учусь.РФ" style="width: 26px; height: 26px; object-fit: contain;">
+        </div>
+        <div>
+          <h2 style="margin: 0;">Панель администратора</h2>
+          <p class="text-muted" style="margin: 0;">Управление заявками</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="adminLogoutBtn">Выход</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Всего</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-new">0</span>
+        <span class="stat-label">Новые</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-progress">0</span>
+        <span class="stat-label">В процессе</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-done">0</span>
+        <span class="stat-label">Завершено</span>
+      </div>
+    </div>
+
+    <div class="admin-filters">
+      <select id="admin-filter-status" class="filter-select">
+        <option value="all">Все статусы</option>
+        <option value="Новая">Новая</option>
+        <option value="Идет обучение">Идет обучение</option>
+        <option value="Обучение завершено">Завершено</option>
+      </select>
+      <div class="search-wrapper">
+        <input type="text" id="admin-search" placeholder="Поиск по курсу...">
+      </div>
+    </div>
+
+    <div id="admin-requests-list"></div>
+
+    <div class="pagination" id="adminPagination"></div>
+  </div>
+</div>
+<script>
+  var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  
+  if (!currentUser || currentUser.login !== 'admin26') {
+    window.location.href = 'index.html';
+  }
+
+  var requests = JSON.parse(localStorage.getItem('requests') || '[]');
+
+  if (requests.length === 0) {
+    requests = [
+      { id: 1, userLogin: 'user1', course: 'Повышение квалификации', date: '01.09.2026', payment: 'Оплата картой МИР', status: 'Новая', review: '' },
+      { id: 2, userLogin: 'user2', course: 'Охрана труда', date: '15.10.2026', payment: 'Предоплата по QR-коду', status: 'Идет обучение', review: '' },
+      { id: 3, userLogin: 'user3', course: 'Переподготовка', date: '05.12.2026', payment: 'Постоплата в офисе', status: 'Обучение завершено', review: 'Отличный курс!' },
+      { id: 4, userLogin: 'user1', course: 'Повышение квалификации', date: '10.11.2026', payment: 'Постоплата в офисе', status: 'Новая', review: '' }
+    ];
+    localStorage.setItem('requests', JSON.stringify(requests));
+  }
+
+  function updateStats() {
+    document.getElementById('stat-total').textContent = requests.length;
+    document.getElementById('stat-new').textContent = requests.filter(function(r) { return r.status === 'Новая'; }).length;
+    document.getElementById('stat-progress').textContent = requests.filter(function(r) { return r.status === 'Идет обучение'; }).length;
+    document.getElementById('stat-done').textContent = requests.filter(function(r) { return r.status === 'Обучение завершено'; }).length;
+  }
+
+  function renderAdminList(page) {
+    if (page === undefined) page = 1;
+    var filterStatus = document.getElementById('admin-filter-status').value;
+    var search = document.getElementById('admin-search').value.toLowerCase();
+    var filtered = requests.filter(function(r) {
+      var matchStatus = filterStatus === 'all' || r.status === filterStatus;
+      var matchSearch = r.course.toLowerCase().indexOf(search) !== -1 || r.userLogin.toLowerCase().indexOf(search) !== -1;
+      return matchStatus && matchSearch;
+    });
+
+    var perPage = 4;
+    var totalPages = Math.ceil(filtered.length / perPage) || 1;
+    if (page > totalPages) page = totalPages;
+    var start = (page - 1) * perPage;
+    var paginated = filtered.slice(start, start + perPage);
+
+    var html = '';
+    if (paginated.length === 0) {
+      html = 
+        '<div class="empty-state">' +
+          '<p>Нет заявок</p>' +
+          '<span class="text-muted">По заданным критериям ничего не найдено</span>' +
+        '</div>';
+    } else {
+      html = '<div class="admin-request-list">';
+      paginated.forEach(function(r) {
+        var badgeClass = r.status === 'Новая' ? 'badge-new' : (r.status === 'Идет обучение' ? 'badge-progress' : 'badge-done');
+        html += 
+          '<div class="admin-request-item">' +
+            '<div class="admin-request-header">' +
+              '<div class="admin-request-id">#' + r.id + '</div>' +
+              '<div class="admin-request-user">' + r.userLogin + '</div>' +
+              '<div class="admin-request-status">' +
+                '<span class="status-badge ' + badgeClass + '">' + r.status + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="admin-request-body">' +
+              '<div class="admin-request-course">' + r.course + '</div>' +
+              '<div class="admin-request-meta">' +
+                '<span>' + r.date + '</span>' +
+                '<span>' + r.payment + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="admin-request-actions">' +
+              '<select class="admin-status-select" data-id="' + r.id + '">' +
+                '<option value="Новая"' + (r.status === 'Новая' ? ' selected' : '') + '>Новая</option>' +
+                '<option value="Идет обучение"' + (r.status === 'Идет обучение' ? ' selected' : '') + '>Идет обучение</option>' +
+                '<option value="Обучение завершено"' + (r.status === 'Обучение завершено' ? ' selected' : '') + '>Завершено</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+    }
+    document.getElementById('admin-requests-list').innerHTML = html;
+
+    var pagHtml = '';
+    if (totalPages > 1) {
+      pagHtml = '<div class="pagination">';
+      for (var i = 1; i <= totalPages; i++) {
+        pagHtml += '<button class="' + (i === page ? 'active-page' : '') + '" data-page="' + i + '">' + i + '</button>';
+      }
+      pagHtml += '</div>';
+    }
+    document.getElementById('adminPagination').innerHTML = pagHtml;
+
+    document.querySelectorAll('.admin-status-select').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        var id = parseInt(this.dataset.id);
+        var req = requests.find(function(r) { return r.id === id; });
+        if (req) {
+          var oldStatus = req.status;
+          req.status = this.value;
+          localStorage.setItem('requests', JSON.stringify(requests));
+          updateStats();
+          renderAdminList(page);
+          
+          showNotification('Статус заявки #' + id + ' изменён с "' + oldStatus + '" на "' + req.status + '"');
+        }
+      });
+    });
+
+    document.querySelectorAll('#adminPagination button').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        renderAdminList(parseInt(this.dataset.page));
+      });
+    });
+  }
+
+  function showNotification(message) {
+    var existing = document.querySelector('.notification-toast');
+    if (existing) existing.remove();
+    
+    var toast = document.createElement('div');
+    toast.className = 'notification-toast';
+    toast.innerHTML = '<span>' + message + '</span>';
+    document.querySelector('.phone-frame').appendChild(toast);
+    
+    setTimeout(function() {
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+        setTimeout(function() { toast.remove(); }, 300);
+      }, 3000);
+    }, 100);
+  }
+
+  updateStats();
+  renderAdminList(1);
+
+  document.getElementById('admin-filter-status').addEventListener('change', function() { renderAdminList(1); });
+  document.getElementById('admin-search').addEventListener('input', function() { renderAdminList(1); });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

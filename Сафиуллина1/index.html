@@ -10,5 +10,149 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="phone-frame">
+  <!-- Декоративный фон -->
+  <div class="bg-decoration">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <div class="auth-content">
+    <div class="logo-header">
+      <div class="logo-icon">
+        <img src="assets/students_corner.png" alt="Учусь.РФ" style="width: 32px; height: 32px; object-fit: contain;">
+      </div>
+      <span class="logo-text">Учусь.РФ</span>
+    </div>
+
+    <div class="welcome-section">
+      <h1>Добро пожаловать</h1>
+      <p class="subtitle">Войдите в свой аккаунт, чтобы продолжить обучение</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="input-group">
+        <label>Логин</label>
+        <input type="text" id="login-username" placeholder="Введите ваш логин" value="user1">
+      </div>
+      <div class="input-group">
+        <label>Пароль</label>
+        <input type="password" id="login-password" placeholder="Введите пароль" value="pass1234">
+      </div>
+      <div id="login-error" class="input-error" style="display: none;">
+        Неверный логин или пароль
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="loginBtn">Войти</button>
+
+      <!-- БЫСТРЫЙ ВХОД -->
+      <div class="quick-auth">
+        <div class="quick-auth-header">
+          <span class="quick-auth-title">Быстрый вход</span>
+          <span class="quick-auth-hint">Выберите роль</span>
+        </div>
+
+        <div class="quick-auth-grid">
+          <div class="quick-auth-card" data-login="admin26" data-password="Demo20">
+            <div class="quick-auth-icon admin-icon">A</div>
+            <div class="quick-auth-info">
+              <div class="quick-auth-name">Администратор</div>
+              <div class="quick-auth-creds">
+                <span class="cred-label">Логин</span>
+                <span class="cred-value">admin26</span>
+                <span class="cred-sep">|</span>
+                <span class="cred-label">Пароль</span>
+                <span class="cred-value">Demo20</span>
+              </div>
+            </div>
+            <div class="quick-auth-action">
+              <span class="quick-auth-arrow">→</span>
+            </div>
+          </div>
+
+          <div class="quick-auth-card" data-login="user1" data-password="pass1234">
+            <div class="quick-auth-icon user-icon">П</div>
+            <div class="quick-auth-info">
+              <div class="quick-auth-name">Пользователь</div>
+              <div class="quick-auth-creds">
+                <span class="cred-label">Логин</span>
+                <span class="cred-value">user1</span>
+                <span class="cred-sep">|</span>
+                <span class="cred-label">Пароль</span>
+                <span class="cred-value">pass1234</span>
+              </div>
+            </div>
+            <div class="quick-auth-action">
+              <span class="quick-auth-arrow">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-divider">
+        <span>или</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="register.html" class="link-register">
+          Еще не зарегистрированы? <strong>Создать аккаунт</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function quickLogin(login, password) {
+    document.getElementById('login-username').value = login;
+    document.getElementById('login-password').value = password;
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('loginBtn').click();
+  }
+
+  document.querySelectorAll('.quick-auth-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var login = this.dataset.login;
+      var password = this.dataset.password;
+      quickLogin(login, password);
+    });
+  });
+
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    var login = document.getElementById('login-username').value.trim();
+    var pass = document.getElementById('login-password').value.trim();
+    
+    if (login === 'admin26' && pass === 'Demo20') {
+      var adminUser = {
+        login: 'admin26',
+        password: 'Demo20',
+        fio: 'Администратор',
+        phone: '',
+        email: '',
+        isAdmin: true
+      };
+      localStorage.setItem('currentUser', JSON.stringify(adminUser));
+      window.location.href = 'admin.html';
+      return;
+    }
+    
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+    var user = users.find(function(u) { return u.login === login && u.password === pass; });
+    
+    if (!user) {
+      document.getElementById('login-error').style.display = 'block';
+      return;
+    }
+    
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    window.location.href = 'cabinet.html';
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      document.getElementById('loginBtn').click();
+    }
+  });
+</script>
 </body>
 </html>
