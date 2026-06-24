@@ -1,6 +1,6 @@
 /* ============================================
    style.css — Учусь.РФ
-   Современный, чистый, минималистичный дизайн
+   Полное соответствие руководству по стилю
    ============================================ */
 
 /* ===== БАЗА ===== */
@@ -12,7 +12,7 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #eef2f7;
+    background: #ced4da;
     color: #1a2332;
     display: flex;
     justify-content: center;
@@ -50,7 +50,7 @@ body {
 .bg-blob {
     position: absolute;
     border-radius: 50%;
-    opacity: 0.04;
+    opacity: 0.06;
 }
 
 .blob-1 {
@@ -72,10 +72,10 @@ body {
 .blob-3 {
     width: 150px;
     height: 150px;
-    background: #6c63ff;
+    background: #007bff;
     top: 40%;
     right: -60px;
-    opacity: 0.03;
+    opacity: 0.04;
 }
 
 /* ===== КОНТЕНТ (поверх фона) ===== */
@@ -107,7 +107,7 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 4px 16px rgba(0, 123, 255, 0.15);
-    border: 1px solid rgba(0, 123, 255, 0.08);
+    border: 1px solid #dee2e6;
 }
 
 .logo-icon.small {
@@ -117,7 +117,7 @@ body {
 }
 
 .logo-text {
-    font-weight: 800;
+    font-weight: 700;
     font-size: 24px;
     color: #0d47a1;
     letter-spacing: -0.5px;
@@ -137,15 +137,16 @@ body {
 }
 
 .welcome-section h1 {
-    font-size: 32px;
-    font-weight: 800;
+    font-size: 36px;
+    font-weight: 700;
     color: #0d47a1;
     letter-spacing: -0.5px;
     line-height: 1.2;
 }
 
 .welcome-section .subtitle {
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
     color: #64748b;
     margin-top: 4px;
 }
@@ -156,7 +157,7 @@ body {
     border-radius: 24px;
     padding: 24px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.03);
+    border: 1px solid #dee2e6;
     transition: box-shadow 0.3s ease;
 }
 
@@ -171,8 +172,8 @@ body {
 
 .input-group label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 400;
     margin-bottom: 6px;
     color: #334155;
 }
@@ -182,9 +183,10 @@ body {
     width: 100%;
     padding: 14px 16px;
     border-radius: 16px;
-    border: 2px solid #e8edf5;
+    border: 2px solid #dee2e6;
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 400;
     background: #fafcff;
     transition: all 0.25s ease;
 }
@@ -209,9 +211,9 @@ body {
 .input-error {
     color: #dc2626;
     font-size: 12px;
+    font-weight: 300;
     margin-top: 6px;
     display: block;
-    font-weight: 500;
 }
 
 /* ===== КНОПКИ ===== */
@@ -224,7 +226,7 @@ body {
     padding: 14px 24px;
     border-radius: 16px;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 16px;
     border: none;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -255,7 +257,8 @@ body {
 
 .btn-sm {
     padding: 8px 16px;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 300;
     width: auto;
 }
 
@@ -284,14 +287,14 @@ body {
     content: '';
     flex: 1;
     height: 1px;
-    background: #e8edf5;
+    background: #dee2e6;
 }
 
 .auth-divider span {
     padding: 0 16px;
     font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
-    font-weight: 500;
 }
 
 .nav-links {
@@ -301,7 +304,8 @@ body {
 
 .nav-links a {
     color: #64748b;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -322,7 +326,7 @@ body {
     align-items: center;
     margin-bottom: 20px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #e8edf5;
+    border-bottom: 1px solid #dee2e6;
 }
 
 .user-greeting {
@@ -340,18 +344,19 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
 }
 
 .greeting {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 500;
     color: #0d47a1;
     margin: 0;
 }
 
 .text-muted {
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
 }
 
@@ -361,7 +366,7 @@ body {
     border-radius: 20px;
     padding: 16px 18px;
     margin-bottom: 16px;
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
     transition: box-shadow 0.3s ease;
 }
 
@@ -377,8 +382,8 @@ body {
 }
 
 .section-header h3 {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 500;
     color: #1a2332;
 }
 
@@ -386,7 +391,7 @@ body {
     background: #e8f0fe;
     color: #0d47a1;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 300;
     padding: 2px 12px;
     border-radius: 20px;
 }
@@ -413,7 +418,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
     transition: all 0.25s ease;
 }
 
@@ -428,8 +433,8 @@ body {
 }
 
 .request-title {
-    font-weight: 600;
-    font-size: 15px;
+    font-weight: 400;
+    font-size: 16px;
     color: #1a2332;
     margin-bottom: 4px;
 }
@@ -438,6 +443,7 @@ body {
     display: flex;
     gap: 16px;
     font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
 }
 
@@ -452,7 +458,7 @@ body {
     padding: 4px 14px;
     border-radius: 40px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 300;
     white-space: nowrap;
 }
 
@@ -469,7 +475,7 @@ body {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    background: #e8edf5;
+    background: #ced4da;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -551,7 +557,7 @@ body {
     width: 8px;
     height: 8px;
     border-radius: 8px;
-    background: #d1d5db;
+    background: #ced4da;
     transition: all 0.3s ease;
     cursor: pointer;
 }
@@ -581,7 +587,7 @@ body {
     border-radius: 16px;
     padding: 14px 10px;
     text-align: center;
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
     transition: all 0.25s ease;
 }
 
@@ -599,9 +605,9 @@ body {
 }
 
 .stat-label {
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
-    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.3px;
 }
@@ -618,11 +624,11 @@ body {
     min-width: 120px;
     padding: 10px 14px;
     border-radius: 14px;
-    border: 2px solid #e8edf5;
+    border: 2px solid #dee2e6;
     background: white;
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
     color: #1a2332;
     cursor: pointer;
     appearance: none;
@@ -642,9 +648,10 @@ body {
     width: 100%;
     padding: 10px 14px;
     border-radius: 14px;
-    border: 2px solid #e8edf5;
+    border: 2px solid #dee2e6;
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 16px;
+    font-weight: 400;
     background: white;
     transition: all 0.25s ease;
 }
@@ -666,7 +673,7 @@ body {
     background: white;
     border-radius: 16px;
     padding: 16px;
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
     transition: all 0.25s ease;
 }
 
@@ -694,9 +701,9 @@ body {
 }
 
 .admin-request-user {
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
     color: #1a2332;
-    font-weight: 500;
 }
 
 .admin-request-status {
@@ -714,15 +721,16 @@ body {
 }
 
 .admin-request-course {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 400;
     color: #1a2332;
 }
 
 .admin-request-meta {
     display: flex;
     gap: 16px;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
 }
 
@@ -734,10 +742,10 @@ body {
 .admin-status-select {
     padding: 8px 14px;
     border-radius: 12px;
-    border: 2px solid #e8edf5;
+    border: 2px solid #dee2e6;
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
     background: white;
     cursor: pointer;
     min-width: 140px;
@@ -764,7 +772,7 @@ body {
 
 .pagination button {
     background: white;
-    border: 1px solid #e8edf5;
+    border: 1px solid #dee2e6;
     border-radius: 12px;
     padding: 6px 14px;
     font-weight: 600;
@@ -793,10 +801,11 @@ body {
 .review-area textarea {
     width: 100%;
     border-radius: 16px;
-    border: 2px solid #e8edf5;
+    border: 2px solid #dee2e6;
     padding: 14px 16px;
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
     resize: vertical;
     min-height: 80px;
     transition: all 0.25s ease;
@@ -815,7 +824,8 @@ body {
 
 #reviewMessage {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 300;
 }
 
 /* ===== ПУСТЫЕ СОСТОЯНИЯ ===== */
@@ -824,13 +834,19 @@ body {
     padding: 28px 16px;
     background: #fafcff;
     border-radius: 14px;
-    border: 2px dashed #e8edf5;
+    border: 2px dashed #dee2e6;
 }
 
 .empty-state p {
     font-weight: 500;
     color: #1a2332;
     margin-bottom: 4px;
+}
+
+.empty-state .text-muted {
+    font-size: 12px;
+    font-weight: 300;
+    color: #94a3b8;
 }
 
 /* ===== УВЕДОМЛЕНИЯ ===== */
@@ -869,11 +885,6 @@ body {
     }
 }
 
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-}
-
 .phone-frame > * {
     animation: fadeInUp 0.5s ease forwards;
 }
@@ -886,9 +897,9 @@ body {
 .quick-auth {
     margin: 16px 0 10px;
     padding: 14px 14px 12px;
-    background: linear-gradient(135deg, #f8faff, #eef4ff);
+    background: #f8faff;
     border-radius: 16px;
-    border: 1px solid #e0e9f5;
+    border: 1px solid #dee2e6;
 }
 
 .quick-auth-header {
@@ -899,15 +910,16 @@ body {
 }
 
 .quick-auth-title {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 300;
     color: #0d47a1;
     letter-spacing: 0.5px;
     text-transform: uppercase;
 }
 
 .quick-auth-hint {
-    font-size: 10px;
+    font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
 }
 
@@ -924,7 +936,7 @@ body {
     padding: 10px 14px;
     background: white;
     border-radius: 12px;
-    border: 1.5px solid #e8edf5;
+    border: 1.5px solid #dee2e6;
     cursor: pointer;
     transition: all 0.25s ease;
 }
@@ -954,11 +966,11 @@ body {
 }
 
 .admin-icon {
-    background: linear-gradient(135deg, #0d47a1, #1a237e);
+    background: #0d47a1;
 }
 
 .user-icon {
-    background: linear-gradient(135deg, #007bff, #5a6cff);
+    background: #007bff;
 }
 
 .quick-auth-info {
@@ -967,8 +979,8 @@ body {
 }
 
 .quick-auth-name {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 400;
     color: #1a2332;
     line-height: 1.3;
 }
@@ -977,8 +989,8 @@ body {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 300;
     color: #94a3b8;
     margin-top: 2px;
     flex-wrap: wrap;
@@ -986,9 +998,8 @@ body {
 
 .cred-label {
     color: #94a3b8;
-    font-weight: 400;
-    font-size: 9px;
-    text-transform: lowercase;
+    font-weight: 300;
+    font-size: 12px;
 }
 
 .cred-value {
@@ -998,13 +1009,13 @@ body {
     background: #f1f4f9;
     padding: 0 6px;
     border-radius: 4px;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.2px;
 }
 
 .cred-sep {
-    color: #d1d5db;
-    font-size: 8px;
+    color: #ced4da;
+    font-size: 10px;
 }
 
 .quick-auth-action {
@@ -1037,50 +1048,54 @@ body {
         padding: 20px 16px 24px;
         min-height: auto;
     }
-    
+
+    .welcome-section h1 {
+        font-size: 32px;
+    }
+
     .admin-stats {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .request-meta {
         flex-direction: column;
         gap: 2px;
     }
-    
+
     .admin-request-header {
         gap: 8px;
     }
-    
+
     .admin-request-status {
         margin-left: 0;
         width: 100%;
     }
-    
+
     .admin-request-meta {
         flex-wrap: wrap;
         gap: 8px;
     }
-    
+
     .admin-request-actions {
         flex-direction: column;
     }
-    
+
     .admin-request-actions .admin-status-select {
         width: 100%;
         min-width: unset;
     }
-    
+
     .notification-toast {
         max-width: 300px;
         font-size: 13px;
         padding: 12px 18px;
         bottom: 20px;
     }
-    
+
     .slider-slide {
         height: 160px;
     }
-    
+
     .slide-title {
         font-size: 16px;
     }
